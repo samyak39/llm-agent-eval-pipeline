@@ -1,0 +1,27 @@
+{
+  "task_id": "humanize-lite__naturalsize-negative-001",
+  "source": "modeled on a real edge-case fix in the humanize library (MIT); illustrative task built from public concepts",
+  "repo": "example/humanize-lite",
+  "language": "python",
+  "problem_statement": "naturalsize() does not handle negative byte counts. A negative value falls through the unit loop and is returned with a wrong or missing suffix. Expected: preserve the sign and pick the correct unit, e.g. naturalsize(-1500) == '-1.5 kB'.",
+  "base_commit": "b0000002",
+  "environment": {
+    "python_version": "3.11",
+    "install": "pip install -e .",
+    "dependencies": []
+  },
+  "gold_patch": "examples/humanize-lite/gold.patch",
+  "test_patch": "tests/test_filesize.py",
+  "fail_to_pass": [
+    "tests.test_filesize.TestNaturalSize.test_negative_size"
+  ],
+  "pass_to_pass": [
+    "tests.test_filesize.TestNaturalSize.test_bytes",
+    "tests.test_filesize.TestNaturalSize.test_kilobytes"
+  ],
+  "metadata": {
+    "difficulty": "medium",
+    "horizon": "single-file edge-case",
+    "created_by": "Samyak Jain — LLM Agent Evaluation Pipeline (dissertation)"
+  }
+}

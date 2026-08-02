@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+trajectory_output.json
+docker/Dockerfile.generated
+examples/*/.git/
+_model.patch
+.DS_Store

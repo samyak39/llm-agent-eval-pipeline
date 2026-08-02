@@ -1,0 +1,12 @@
+diff --git a/tiny_calc/calc.py b/tiny_calc/calc.py
+index 6a6e038..d727263 100644
+--- a/tiny_calc/calc.py
++++ b/tiny_calc/calc.py
+@@ -2,4 +2,6 @@ def add(a, b):
+     return a + b
+ 
+ def divide(a, b):
+-    return a / b        # BUG: crashes on b == 0 instead of returning None
++    if b == 0:
++        return None
++    return a / b

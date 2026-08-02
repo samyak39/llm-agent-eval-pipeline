@@ -1,0 +1,29 @@
+{
+  "task_id": "tiny-calc__divide-by-zero-001",
+  "source": "public GitHub PR (illustrative example)",
+  "repo": "example/tiny-calc",
+  "language": "python",
+  "problem_statement": "divide() raises ZeroDivisionError instead of returning None when the divisor is 0. Expected: return None so callers can handle the empty case gracefully.",
+  "base_commit": "a1b2c3d4",
+  "environment": {
+    "python_version": "3.11",
+    "install": "pip install -e .",
+    "dependencies": [
+      "pytest==8.0.0"
+    ]
+  },
+  "gold_patch": "patches/gold.patch",
+  "test_patch": "patches/tests.patch",
+  "fail_to_pass": [
+    "tests.test_calc.TestCalc.test_divide_by_zero_returns_none"
+  ],
+  "pass_to_pass": [
+    "tests.test_calc.TestCalc.test_divide_basic",
+    "tests.test_calc.TestCalc.test_add"
+  ],
+  "metadata": {
+    "difficulty": "easy",
+    "horizon": "single-file",
+    "created_by": "Samyak Jain \u2014 LLM Agent Evaluation Pipeline (dissertation)"
+  }
+}

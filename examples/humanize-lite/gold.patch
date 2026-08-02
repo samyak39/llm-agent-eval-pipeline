@@ -1,0 +1,20 @@
+diff --git a/humanize_lite/filesize.py b/humanize_lite/filesize.py
+index a595334..3213436 100644
+--- a/humanize_lite/filesize.py
++++ b/humanize_lite/filesize.py
+@@ -14,11 +14,10 @@ def naturalsize(value):
+     '1.5 MB'
+     """
+     bytes_ = float(value)
+-    # BUG: negative sizes are not handled — a negative value falls through the
+-    # loop and is returned with the wrong (or no) suffix. Real humanize handles
+-    # the sign explicitly. This is the issue the agent must fix.
++    sign = "-" if bytes_ < 0 else ""
++    bytes_ = abs(bytes_)
+     for i, suffix in enumerate(SUFFIXES):
+         unit = 1000 ** (i + 1)
+         if bytes_ < unit:
+-            return f"{bytes_ / (1000 ** i):.1f} {suffix}"
+-    return f"{bytes_ / (1000 ** (len(SUFFIXES) - 1)):.1f} {SUFFIXES[-1]}"
++            return f"{sign}{bytes_ / (1000 ** i):.1f} {suffix}"
++    return f"{sign}{bytes_ / (1000 ** (len(SUFFIXES) - 1)):.1f} {SUFFIXES[-1]}"
